@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message for Anitha</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: radial-gradient(circle, #2c001e, #000000);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            width: 90%;
+            max-width: 450px;
+            position: relative;
+            min-height: 400px;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px solid #ff4d6d;
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 5px; color: #ff4d6d; }
+        p { font-size: 1.1rem; opacity: 0.8; margin-bottom: 30px; }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            height: 50px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; z-index: 10; }
+        #yesBtn:hover { transform: scale(1.1); background-color: #ff758f; }
+
+        #noBtn {
+            background-color: #444;
+            color: white;
+            position: absolute;
+            left: 55%;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+        }
+
+        /* Success Screen */
+        #success { display: none; }
+        .heart { color: #ff4d6d; font-size: 3rem; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="container">
+        <div id="proposal-ui">
+            <img src="https://img.freepik.com/free-photo/red-rose-petals-isolated-black-background_1232-1322.jpg" alt="Rose" class="profile-pic">
+            <h1>Happy Proposal Day, <br>Anitha! 💍</h1>
+            <p>Will you make me the luckiest person and stay by my side forever?</p>
+            
+            <div class="btn-container">
+                <button id="yesBtn" onclick="showSuccess()">Yes ❤️</button>
+                <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()">No 🙈</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <div class="heart">❤️</div>
+            <h1>I knew you'd say Yes!</h1>
+            <p>You've made me so happy, Anitha. <br> Every moment with you is a dream come true.</p>
+            <p style="font-size: 0.9rem; font-style: italic;">🎶 Music playing for you...</p>
+        </div>
+    </div>
+
+    <audio id="bgMusic" src="https://files.catbox.moe/umb581.mp3"></audio>
+
+    <script>
+        const funnyMessages = [
+            "No 🙈",
+            "Are you sure? 🤨",
+            "Think again! 🧐",
+            "Wrong button! ❌",
+            "Nice try... 😂",
+            "Not today! 🏃‍♂️",
+            "You're breaking my heart 💔",
+            "Even the cat says yes! 🐱",
+            "I'll wait forever... ⏳",
+            "Click the red one! 👇",
+            "Is that your final answer? 🎤"
+        ];
+        
+        let messageIndex = 0;
+
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = document.getElementById('container');
+            
+            // Change the text and emoji
+            messageIndex = (messageIndex + 1) % funnyMessages.length;
+            noBtn.innerText = funnyMessages[messageIndex];
+
+            // Generate random positions within the container
+            const maxWidth = container.clientWidth - noBtn.clientWidth - 40;
+            const maxHeight = container.clientHeight - noBtn.clientHeight - 40;
+            
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            noBtn.style.position = 'absolute';
+        }
+
+        function showSuccess() {
+            document.getElementById('proposal-ui').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            const music = document.getElementById('bgMusic');
+            music.play();
+            
+            setInterval(createHeart, 300);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.transition = '4s linear';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.style.top = '-10vh';
+                heart.style.opacity = '0';
+            }, 100);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
